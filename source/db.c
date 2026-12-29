@@ -190,15 +190,15 @@ void db_summary(sqlite3* db) {
 
     const char* category_sql =
         "SELECT category, SUM(amount) "
-        "FROM records "
-        "GROUP BY category;";
+        "FROM records WHERE type='支出' "
+        "GROUP BY category ORDER BY SUM(amount) DESC;";
 
     char* error = NULL;
 
     if (sqlite3_exec(db, category_sql,
         summary_callback, &summary, &error) == SQLITE_OK) {
 
-        printf("\n========== 分類統計 ==========\n");
+        printf("\n========== 支出分類統計 ==========\n");
 
         for (int i = 0; i < summary.count; i++) {
             printf("%-15s %.2f\n",
