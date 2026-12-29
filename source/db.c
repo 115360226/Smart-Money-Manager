@@ -62,7 +62,7 @@ int db_add(sqlite3* db, const char* date,
     return result;
 }
 
-// 查詢所有的資料
+// 查詢所有資料
 void db_list(sqlite3* db) {
 
     const char* sql =

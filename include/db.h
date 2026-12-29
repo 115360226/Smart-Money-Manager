@@ -11,10 +11,10 @@ int db_add(sqlite3* db, const char* date,
     const char* type, const char* category,
     double amount, const char* note);
 
-// 顯示所有的紀錄
+// 顯示所有紀錄
 void db_list(sqlite3* db);
 
-// 刪除指定的紀錄
+// 刪除指定紀錄
 int db_delete(sqlite3* db, int id);
 
 // 收支統計
