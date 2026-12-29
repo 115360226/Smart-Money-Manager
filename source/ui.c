@@ -28,3 +28,8 @@ void ui_success(const char* message) {
 void ui_error(const char* message) {
     printf(RED "\n[ERROR] %s\n" RESET, message);
 }
+
+// Äµ§i°T®§
+void ui_warning(const char* message) {
+    printf(YELLOW "\n[WARNING] %s\n" RESET, message);
+}

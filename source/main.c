@@ -138,6 +138,14 @@ int main(void) {
             printf("請輸入要刪除的 ID：");
             id = read_int();
 
+            ui_warning("刪除後不能復原！");
+            printf("確定刪除？ 1.確定  0.取消：");
+
+            if (read_int() != 1) {
+                printf("已取消刪除\n");
+                break;
+            }
+
             if (id > 0 && db_delete(db, id))
                 ui_success("刪除成功！");
             else

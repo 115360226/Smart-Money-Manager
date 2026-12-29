@@ -12,5 +12,6 @@
 void ui_menu(void);
 void ui_success(const char* message);
 void ui_error(const char* message);
+void ui_warning(const char* message);
 
 #endif
