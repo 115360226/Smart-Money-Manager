@@ -185,30 +185,36 @@ void db_summary(sqlite3* db) {
     printf("羆や%.2f\n", expense);
     printf("ヘ玡挡緇%.2f\n", income - expense);
 
-    // ㄏノ Array 纗だ摸参璸
-    SummaryData summary = { 0 };
+    // Μ㎝やだ秨参璸
+    const char* types[] = { "Μ", "や" };
 
-    const char* category_sql =
-        "SELECT category, SUM(amount) "
-        "FROM records "
-        "GROUP BY category;";
+    for (int t = 0; t < 2; t++) {
 
-    char* error = NULL;
+        // ㄏノ Array 纗だ摸参璸
+        SummaryData summary = { 0 };
+        char category_sql[200];
+        char* error = NULL;
 
-    if (sqlite3_exec(db, category_sql,
-        summary_callback, &summary, &error) == SQLITE_OK) {
+        snprintf(category_sql, sizeof(category_sql),
+            "SELECT category, SUM(amount) "
+            "FROM records WHERE type='%s' "
+            "GROUP BY category ORDER BY SUM(amount) DESC;",
+            types[t]);
 
-        printf("\n========== だ摸参璸 ==========\n");
+        if (sqlite3_exec(db, category_sql,
+            summary_callback, &summary, &error) == SQLITE_OK) {
 
-        for (int i = 0; i < summary.count; i++) {
-            printf("%-15s %.2f\n",
-                summary.items[i].category,
-                summary.items[i].amount);
+            printf("\n========== %sだ摸参璸 ==========\n", types[t]);
+
+            for (int i = 0; i < summary.count; i++) {
+                printf("%-15s %.2f\n",
+                    summary.items[i].category,
+                    summary.items[i].amount);
+            }
         }
-
-    }
-    else {
-        printf("Statistics failed: %s\n", error);
-        sqlite3_free(error);
+        else {
+            printf("Statistics failed: %s\n", error);
+            sqlite3_free(error);
+        }
     }
 }
