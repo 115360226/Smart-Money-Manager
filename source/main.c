@@ -10,7 +10,16 @@ void read_line(char* buffer, int size) {
 
     if (fgets(buffer, size, stdin) != NULL) {
 
-        buffer[strcspn(buffer, "\n")] = '\0';
+        char* newline = strchr(buffer, '\n');
+
+        if (newline != NULL) {
+            *newline = '\0';
+        }
+        else {
+            // 輸入太長時，清掉剩下的字，避免跑進下一欄
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+        }
     }
 }
 
@@ -50,6 +59,32 @@ double read_amount(void) {
     return value;
 }
 
+// 檢查日期格式 YYYY-MM-DD，並確認日期存在
+int is_valid_date(const char* s) {
+
+    int days[] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+
+    if (strlen(s) != 10 || s[4] != '-' || s[7] != '-')
+        return 0;
+
+    for (int i = 0; i < 10; i++) {
+        if (i != 4 && i != 7 && (s[i] < '0' || s[i] > '9'))
+            return 0;
+    }
+
+    int y = atoi(s);
+    int m = atoi(s + 5);
+    int d = atoi(s + 8);
+
+    if (m < 1 || m > 12)
+        return 0;
+
+    if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0)
+        days[1] = 29;
+
+    return d >= 1 && d <= days[m - 1];
+}
+
 // 新增紀錄
 void add_record(sqlite3* db) {
 
@@ -75,6 +110,11 @@ void add_record(sqlite3* db) {
 
     printf("日期 (YYYY-MM-DD)：");
     read_line(date, sizeof(date));
+
+    if (!is_valid_date(date)) {
+        ui_error("日期格式錯誤，請輸入 YYYY-MM-DD！");
+        return;
+    }
 
     printf("分類：");
     read_line(category, sizeof(category));
